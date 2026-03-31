@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>img_meta Viewer</title>
+    styles.css
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+    </style>
+</head>
+
+<body>
+
+<div id="top-bar">
+    <input type="file" id="imageLoader" accept="image/*" />
+
+    <button id="zoomInBtn">+</button>
+    <button id="zoomOutBtn">−</button>
+    <button id="resetZoomBtn">Reset</button>
+
+    <input type="text" id="searchBox" placeholder="Search label…" />
+    <button id="searchBtn">Find</button>
+
+    <!-- APPEND MODE BUTTON -->
+    <button id="appendModeBtn">Append Metadata</button>
+
+    <button id="saveMetaBtn">Save Metadata</button>
+    <input type="file" id="loadMetaInput" accept=".json" style="display:none;" />
+    <button id="loadMetaBtn">Load Metadata</button>
+</div>
+
+<div id="landing-screen">
+  <h1>Image Metadata Mapper</h1>
+
+  <button id="importImageBtn">Import Image</button>
+  <button id="openSavedBtn">Open Saved Diagram</button>
+
+  <div id="recentList"></div>
+</div>
+
+<div id="canvasContainer" class="hidden">
+    <canvas id="imgCanvas"></canvas>
+</div>
+
+<!-- Label Entry Dialog -->
+<div id="labelDialog" class="hidden">
+    <div id="labelDialogBox">
+        <p>Enter label:</p>
+        <input type="text" id="labelInput" />
+    </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

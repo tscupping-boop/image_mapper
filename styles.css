@@ -1,0 +1,122 @@
+/* ===============================
+   GLOBAL LAYOUT
+   =============================== */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    color: #ddd;
+    overflow: hidden;
+}
+
+#top-bar {
+    background: #2d2d2d;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #444;
+}
+
+#top-bar input[type="text"] {
+    padding: 4px 6px;
+    width: 160px;
+}
+
+#top-bar button {
+    padding: 6px 10px;
+    background: #3a3a3a;
+    border: 1px solid #555;
+    color: #ddd;
+    cursor: pointer;
+}
+
+#top-bar button:hover {
+    background: #4a4a4a;
+}
+
+/* ===============================
+   CANVAS CONTAINER
+   =============================== */
+
+#canvasContainer {
+    position: absolute;
+    top: 42px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+    background: #111;
+}
+
+#imgCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* size controlled by JS */
+}
+
+/* ===============================
+   LABEL ENTRY DIALOG
+   =============================== */
+
+#labelDialog {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hidden {
+    display: none;
+}
+
+#labelDialogBox {
+    background: #2b2b2b;
+    padding: 20px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    text-align: center;
+}
+
+#labelDialogBox input {
+    width: 180px;
+    padding: 6px;
+    margin-top: 10px;
+}
+
+/* ===============================
+   HIGHLIGHT MARKER
+   =============================== */
+
+@keyframes pulse {
+    0%   { transform: scale(0.8); opacity: 1; }
+    50%  { transform: scale(1.3); opacity: 0.4; }
+    100% { transform: scale(0.8); opacity: 1; }
+}
+
+.highlight-marker {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin-left: -8px;  /* center on point */
+    margin-top: -8px;
+    border-radius: 50%;
+    background: rgba(255, 60, 60, 0.9);
+    box-shadow: 0 0 8px rgba(255,0,0,0.8);
+    pointer-events: none;
+    animation: pulse 1s infinite;
+}
+
+/* ===============================
+   ZOOM BUTTONS (OPTION C)
+   =============================== */
+
+#zoomInBtn, #zoomOutBtn, #resetZoomBtn {
+    font-weight: bold;
+    min-width: 40px;
+    text-align: center;
+}
